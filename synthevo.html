@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Synthevo — AI Automation Agency</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0A1A2F; --card:#0F2540; --card-hover:#122B4A;
+  --accent:#38BDF8; --accent2:#3B82F6;
+  --white:#FFFFFF; --muted:#94A3B8;
+  --border:rgba(56,189,248,.18); --glow:rgba(56,189,248,.35);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--white);font-family:'Inter',sans-serif;overflow-x:hidden;line-height:1.6}
+
+/* Ambient orbs */
+.orb{position:fixed;border-radius:50%;filter:blur(110px);opacity:.26;z-index:0;pointer-events:none}
+.orb1{width:520px;height:520px;background:radial-gradient(circle,#38BDF8,transparent 70%);top:-160px;left:-120px;animation:float1 16s ease-in-out infinite alternate}
+.orb2{width:420px;height:420px;background:radial-gradient(circle,#3B82F6,transparent 70%);top:40%;right:-160px;animation:float2 20s ease-in-out infinite alternate}
+.orb3{width:380px;height:380px;background:radial-gradient(circle,#0EA5E9,transparent 70%);bottom:-140px;left:30%;animation:float3 18s ease-in-out infinite alternate}
+@keyframes float1{to{transform:translate(80px,60px) scale(1.1)}}
+@keyframes float2{to{transform:translate(-70px,-50px) scale(1.08)}}
+@keyframes float3{to{transform:translate(50px,-70px) scale(1.12)}}
+
+/* Nav */
+.nav{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:14px 32px;background:rgba(10,26,47,.72);backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo-mark{width:44px;height:44px;overflow:visible}
+.logo-g{animation:logoFloat 4.5s ease-in-out infinite}
+@keyframes logoFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.5px)}}
+.logo-mark .ln{stroke:url(#logoGrad);stroke-width:2.2;fill:none;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:drawIn .7s cubic-bezier(.65,0,.35,1) forwards}
+.logo-mark .ln1{animation-delay:.05s}
+.logo-mark .ln2{animation-delay:.15s}
+.logo-mark .ln3{animation-delay:.25s}
+.logo-mark .ln4{animation-delay:.35s}
+.logo-mark .arrow-shaft{stroke:url(#logoGrad);stroke-width:2.2;fill:none;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:drawIn .55s cubic-bezier(.65,0,.35,1) .45s forwards}
+.logo-mark .arrow-head{fill:url(#logoGrad);opacity:0;transform-box:fill-box;transform-origin:center;animation:arrowIn .5s cubic-bezier(.34,1.56,.64,1) .75s forwards}
+@keyframes drawIn{to{stroke-dashoffset:0}}
+@keyframes arrowIn{0%{opacity:0;transform:translate(-3px,3px) scale(.6)}100%{opacity:1;transform:translate(0,0) scale(1)}}
+.logo-mark .nd{fill:url(#logoGrad);transform-box:fill-box;transform-origin:center;opacity:0;animation:nodePop .5s cubic-bezier(.34,1.56,.64,1) both, nodePulse 3.2s ease-in-out infinite}
+.logo-mark .nd1{animation-delay:.1s,1.2s}
+.logo-mark .nd2{animation-delay:.2s,1.4s}
+.logo-mark .nd3{animation-delay:.3s,1.6s}
+.logo-mark .nd4{animation-delay:.4s,1.8s}
+@keyframes nodePop{0%{opacity:0;transform:scale(0)}100%{opacity:1;transform:scale(1)}}
+@keyframes nodePulse{0%,100%{filter:drop-shadow(0 0 2px var(--glow))}50%{filter:drop-shadow(0 0 8px rgba(56,189,248,.7))}}
+.logo-name{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:19px;letter-spacing:4px;background:linear-gradient(90deg,#fff 0%,#38BDF8 50%,#fff 100%);background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:fadeIn .9s .2s ease both,shimmer 5s linear infinite}
+@keyframes shimmer{to{background-position:220% center}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.chat-btn{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:14px;text-decoration:none;color:#04121f;background:linear-gradient(135deg,#38BDF8,#3B82F6);padding:10px 20px;border-radius:999px;display:inline-flex;align-items:center;gap:8px;transition:.25s;white-space:nowrap}
+.chat-btn:hover{transform:translateY(-2px);box-shadow:0 0 24px var(--glow)}
+
+/* Hero */
+.hero{position:relative;z-index:2;text-align:center;padding:110px 24px 70px;max-width:900px;margin:0 auto}
+.badge{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--accent);border:1px solid var(--border);border-radius:999px;padding:6px 16px;margin-bottom:28px;background:rgba(56,189,248,.06);animation:fadeUp .8s .1s ease both}
+.hero h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(34px,6vw,60px);line-height:1.12;font-weight:700;letter-spacing:-1px;animation:fadeUp .9s .25s ease both}
+.grad{background:linear-gradient(90deg,#38BDF8,#3B82F6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);font-size:clamp(15px,2vw,18px);max-width:620px;margin:22px auto 34px;animation:fadeUp .9s .4s ease both}
+.hero-btns{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;animation:fadeUp .9s .5s ease both}
+.ghost-btn{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:14px;text-decoration:none;color:var(--accent);border:1px solid var(--border);padding:10px 20px;border-radius:999px;transition:.25s}
+.ghost-btn:hover{border-color:var(--accent);background:rgba(56,189,248,.08)}
+.stack{margin-top:56px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;animation:fadeUp .9s .6s ease both}
+.stack span{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);border:1px solid var(--border);padding:6px 14px;border-radius:999px;background:rgba(15,37,64,.6);transition:.25s}
+.stack span:hover{color:var(--accent);border-color:var(--accent)}
+
+/* Sections */
+section{position:relative;z-index:2;padding:70px 24px}
+.container{max-width:1100px;margin:0 auto}
+.section-tag{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--accent);margin-bottom:10px;display:block}
+h2.title{font-family:'Space Grotesk',sans-serif;font-size:clamp(26px,4vw,38px);font-weight:700;margin-bottom:34px}
+
+/* About */
+.about-grid{max-width:820px;display:grid;gap:18px}
+.about-grid p{color:var(--muted);font-size:16px}
+.about-grid strong{color:var(--white);font-weight:600}
+
+/* Skills */
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.skill-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:22px;transition:.3s}
+.skill-card:hover{border-color:var(--accent);transform:translateY(-4px);box-shadow:0 14px 40px rgba(0,0,0,.35),0 0 24px rgba(56,189,248,.12)}
+.skill-card h3{font-family:'Space Grotesk',sans-serif;font-size:16px;margin-bottom:12px}
+.skill-card ul{list-style:none}
+.skill-card li{color:var(--muted);font-size:13.5px;padding:4px 0 4px 16px;position:relative}
+.skill-card li::before{content:'';position:absolute;left:0;top:12px;width:6px;height:6px;border-radius:50%;background:var(--accent);opacity:.7}
+
+/* Projects */
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.project-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:24px;position:relative;overflow:hidden;transition:.3s}
+.project-card::before{content:'';position:absolute;inset:0;background:radial-gradient(600px circle at top right,rgba(56,189,248,.08),transparent 60%);opacity:0;transition:.3s}
+.project-card:hover{transform:translateY(-6px);border-color:var(--accent);box-shadow:0 20px 50px rgba(0,0,0,.4),0 0 30px rgba(56,189,248,.1)}
+.project-card:hover::before{opacity:1}
+.project-card h3{font-family:'Space Grotesk',sans-serif;font-size:19px;margin-bottom:4px}
+.project-sub{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--accent);letter-spacing:1px;text-transform:uppercase;margin-bottom:12px;display:block}
+.project-card p{color:var(--muted);font-size:14px;margin-bottom:14px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--accent);background:rgba(56,189,248,.08);border:1px solid var(--border);padding:3px 10px;border-radius:999px}
+
+/* Why */
+.why{text-align:center;padding:80px 24px}
+.why-quote{font-family:'Space Grotesk',sans-serif;font-size:clamp(24px,3.5vw,36px);font-weight:600;max-width:780px;margin:0 auto 18px;line-height:1.25}
+.why-sub{color:var(--muted);max-width:560px;margin:0 auto;font-size:15px}
+
+/* Final CTA */
+.cta-final{text-align:center;padding:90px 24px 70px;background:linear-gradient(180deg,transparent,rgba(56,189,248,.05));border-top:1px solid var(--border)}
+.cta-final h2{font-family:'Space Grotesk',sans-serif;font-size:clamp(24px,4vw,36px);margin-bottom:30px}
+
+/* Footer */
+footer{padding:36px 24px;border-top:1px solid var(--border);display:flex;flex-direction:column;align-items:center;gap:18px;position:relative;z-index:2}
+.socials{display:flex;gap:14px}
+.socials a{width:42px;height:42px;border-radius:50%;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--muted);transition:.25s;background:rgba(15,37,64,.5)}
+.socials a:hover{color:var(--accent);border-color:var(--accent);transform:translateY(-3px);box-shadow:0 0 18px rgba(56,189,248,.25)}
+.socials svg{width:18px;height:18px;fill:currentColor}
+.copy{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted)}
+
+/* Reveal */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.16,1,.3,1)}
+.reveal.visible{opacity:1;transform:none}
+@keyframes fadeUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+
+@media (max-width:640px){
+  .nav{padding:12px 16px}
+  .logo-mark{width:38px;height:38px}
+  .logo-name{font-size:16px;letter-spacing:3px}
+  .chat-btn{padding:8px 16px;font-size:13px}
+  .hero{padding:84px 20px 56px}
+  section{padding:56px 20px}
+}
+</style>
+</head>
+<body>
+<div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div>
+
+<header class="nav">
+  <a class="logo" href="#">
+    <svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true">
+      <defs>
+        <linearGradient id="logoGrad" gradientUnits="userSpaceOnUse" x1="0" y1="48" x2="48" y2="0">
+          <stop offset="0%" stop-color="#38BDF8"/>
+          <stop offset="100%" stop-color="#3B82F6"/>
+        </linearGradient>
+      </defs>
+      <g class="logo-g">
+        <line class="ln ln1" x1="11" y1="28" x2="24" y2="14" pathLength="1"/>
+        <line class="ln ln2" x1="11" y1="28" x2="22" y2="32" pathLength="1"/>
+        <line class="ln ln3" x1="24" y1="14" x2="22" y2="32" pathLength="1"/>
+        <line class="ln ln4" x1="22" y1="32" x2="35" y2="38" pathLength="1"/>
+        <line class="arrow-shaft" x1="26" y1="25" x2="38" y2="13" pathLength="1"/>
+        <path class="arrow-head" d="M42 9 L40 14 L37 11 Z"/>
+        <circle class="nd nd1" cx="11" cy="28" r="3.2"/>
+        <circle class="nd nd2" cx="24" cy="14" r="3.8"/>
+        <circle class="nd nd3" cx="22" cy="32" r="3.2"/>
+        <circle class="nd nd4" cx="35" cy="38" r="3.8"/>
+      </g>
+    </svg>
+    <span class="logo-name">SYNTHEVO</span>
+  </a>
+  <a class="chat-btn" href="https://wa.me/message/OMK5MNGSRNBRK1" target="_blank" rel="noopener">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2z"/></svg>
+    Let's Chat
+  </a>
+</header>
+
+<main>
+  <section class="hero">
+    <span class="badge">Synthevo · AI Automation Agency</span>
+    <h1>I build AI systems that <span class="grad">run your business</span> while you sleep.</h1>
+    <p>Custom n8n &amp; AI workflows that capture leads, reply to customers, send invoices, and report back — so your team stops doing repetitive work and starts closing deals.</p>
+    <div class="hero-btns">
+      <a class="chat-btn" href="https://wa.me/message/OMK5MNGSRNBRK1" target="_blank" rel="noopener">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2z"/></svg>
+        Let's Chat on WhatsApp
+      </a>
+      <a class="ghost-btn" href="#projects">See what I've built</a>
+    </div>
+    <div class="stack">
+      <span>n8n (self-hosted)</span><span>Google Gemini</span><span>DeepSeek</span>
+      <span>Notion</span><span>Google Sheets</span><span>Gmail</span><span>Discord</span>
+      <span>Telegram</span><span>REST APIs</span><span>Webhooks</span>
+    </div>
+  </section>
+
+  <section class="container reveal">
+    <span class="section-tag">About</span>
+    <h2 class="title">Built by the founder, not a salesperson.</h2>
+    <div class="about-grid">
+      <p>I'm <strong>Mujtaba</strong> — a BBA student at <strong>KASBIT University</strong> and founder of Synthevo.</p>
+      <p>Alongside my studies, I started learning n8n and AI automation. What began as practice turned into real, working systems.</p>
+      <p>Lead capture that never misses an inquiry. Auto-replies that check live inventory. Invoice pipelines that run on a single status change. Reports that write themselves.</p>
+      <p>Every system is <strong>built, tested, and handed over by me directly</strong>. No agency layers, no templates — if it's repetitive and digital, I can automate it.</p>
+    </div>
+  </section>
+
+  <section class="container reveal">
+    <span class="section-tag">What I Work With</span>
+    <h2 class="title">Skills &amp; Stack</h2>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <h3>⚙️ Automation &amp; Orchestration</h3>
+        <ul>
+          <li>n8n (self-hosted)</li>
+          <li>Schedule, form &amp; webhook triggers</li>
+          <li>Conditional routing (IF / Filter)</li>
+          <li>Loops &amp; batch processing</li>
+          <li>Parallel branches &amp; error retries</li>
+        </ul>
+      </div>
+      <div class="skill-card">
+        <h3>🔌 APIs &amp; Integration</h3>
+        <ul>
+          <li>REST APIs (GET / POST / PATCH)</li>
+          <li>Webhooks &amp; custom responses</li>
+          <li>OAuth 2.0 credential setup</li>
+          <li>JSON parsing &amp; data mapping</li>
+          <li>Regex extraction &amp; Google Dorking</li>
+        </ul>
+      </div>
+      <div class="skill-card">
+        <h3>🧰 Business Tools</h3>
+        <ul>
+          <li>Notion (CRM &amp; databases)</li>
+          <li>Google Sheets · Docs · Drive</li>
+          <li>Gmail auto-replies &amp; attachments</li>
+          <li>Discord webhook alerts</li>
+          <li>Telegram bots</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="container reveal" id="projects">
+    <span class="section-tag">Portfolio</span>
+    <h2 class="title">Systems I've Built</h2>
+    <div class="projects-grid">
+      <div class="project-card">
+        <h3>The Business Engine</h3>
+        <span class="project-sub">Lead Capture &amp; Auto-Reply</span>
+        <p>Form → Notion CRM → Discord alert → Google Sheets backup → smart auto-reply (checks live stock) → daily AI summary. No lead goes cold.</p>
+        <div class="tags"><span class="tag">Lead Capture</span><span class="tag">Auto-Reply</span><span class="tag">AI Summary</span></div>
+      </div>
+      <div class="project-card">
+        <h3>The Agency OS</h3>
+        <span class="project-sub">Lead Generation + Invoicing</span>
+        <p>Prospect Pipeline finds businesses across Google, Instagram, Facebook &amp; LinkedIn and saves qualified leads to Notion. Auto-Invoice turns a Notion status change into a PDF invoice on Gmail.</p>
+        <div class="tags"><span class="tag">Lead Gen</span><span class="tag">Auto-Invoice</span><span class="tag">Notion</span></div>
+      </div>
+      <div class="project-card">
+        <h3>The Accounting Department</h3>
+        <span class="project-sub">Expense Tracker + Monthly Report</span>
+        <p>Plain-text expense entry → AI extracts amount, category, merchant &amp; date → saved to Google Sheets. Monthly schedule sends total + category breakdown to Discord.</p>
+        <div class="tags"><span class="tag">Finance</span><span class="tag">AI Extraction</span><span class="tag">Reporting</span></div>
+      </div>
+      <div class="project-card">
+        <h3>The Content Machine</h3>
+        <span class="project-sub">AI Content Drafts</span>
+        <p>Topics pulled from Google Sheets → AI writes LinkedIn/Instagram drafts → saved back with “Draft Ready” status for approval.</p>
+        <div class="tags"><span class="tag">Content</span><span class="tag">AI Writing</span><span class="tag">Sheets</span></div>
+      </div>
+      <div class="project-card">
+        <h3>Daily News Digest</h3>
+        <span class="project-sub">Curated Industry Updates</span>
+        <p>RSS feeds → AI filters for e-commerce-relevant news → concise digest delivered to Discord / Telegram every morning.</p>
+        <div class="tags"><span class="tag">RSS</span><span class="tag">AI Summary</span><span class="tag">Discord</span></div>
+      </div>
+      <div class="project-card">
+        <h3>The Deadline Saver</h3>
+        <span class="project-sub">Automated Reminders</span>
+        <p>Notion tasks scanned daily → only items due within 2 days → instant Discord reminder to the team. Deadlines never slip silently.</p>
+        <div class="tags"><span class="tag">Notion</span><span class="tag">Reminders</span><span class="tag">Schedule</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="why reveal">
+    <div class="why-quote">I don't sell automation. I <span class="grad">build it, test it, and ship it myself</span>.</div>
+    <p class="why-sub">No agency layers. No templates. Every workflow is designed around your exact bottleneck — and tested before it ever touches your business.</p>
+  </section>
+
+  <section class="cta-final reveal">
+    <h2>Only <span class="grad">3 active client slots</span></h2>
+    <a class="chat-btn" href="https://wa.me/message/OMK5MNGSRNBRK1" target="_blank" rel="noopener">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2z"/></svg>
+      Let's Chat on WhatsApp
+    </a>
+  </section>
+</main>
+
+<footer>
+  <div class="socials">
+    <a href="https://www.instagram.com/synthevo.ai/" target="_blank" rel="noopener" aria-label="Instagram">
+      <svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2-.1-1.3-.1-1.7-.1-4.9s0-3.6.1-4.9c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4 1.3-.1 1.7-.1 4.9-.1zm0 1.8c-3.1 0-3.5 0-4.7.1-.9.1-1.3.2-1.6.3-.4.2-.7.4-.9.6-.3.3-.5.6-.6.9-.1.3-.3.7-.3 1.6-.1 1.2-.1 1.6-.1 4.7s0 3.5.1 4.7c.1.9.2 1.3.3 1.6.2.4.4.7.6.9.3.3.6.5.9.6.3.1.7.3 1.6.3 1.2.1 1.6.1 4.7.1s3.5 0 4.7-.1c.9-.1 1.3-.2 1.6-.3.4-.2.7-.4.9-.6.3-.3.5-.6.6-.9.1-.3.3-.7.3-1.6.1-1.2.1-1.6.1-4.7s0-3.5-.1-4.7c-.1-.9-.2-1.3-.3-1.6-.2-.4-.4-.7-.6-.9-.3-.3-.6-.5-.9-.6-.3-.1-.7-.3-1.6-.3-1.2-.1-1.6-.1-4.7-.1zm0 3.1a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 8.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4zm6.4-8.4a1.2 1.2 0 1 1-2.4 0 1.2 1.2 0 0 1 2.4 0z"/></svg>
+    </a>
+    <a href="https://www.linkedin.com/in/mujtaba-ali-79001444a/" target="_blank" rel="noopener" aria-label="LinkedIn">
+      <svg viewBox="0 0 24 24"><path d="M20.4 3H3.6C3.3 3 3 3.3 3 3.6v16.8c0 .3.3.6.6.6h16.8c.3 0 .6-.3.6-.6V3.6c0-.3-.3-.6-.6-.6zM8.3 18.4H5.7V9.9h2.6v8.5zM7 8.7a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm11.4 9.7h-2.6v-4.1c0-1 0-2.3-1.4-2.3s-1.6 1.1-1.6 2.2v4.2h-2.6V9.9H13v1.2h.1c.4-.7 1.3-1.4 2.6-1.4 2.8 0 3.3 1.8 3.3 4.2v4.5z"/></svg>
+    </a>
+    <a href="https://wa.me/message/OMK5MNGSRNBRK1" target="_blank" rel="noopener" aria-label="WhatsApp">
+      <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    </a>
+  </div>
+  <span class="copy">© 2026 Synthevo · Built and run by the founder</span>
+</footer>
+
+<script>
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target); }
+  });
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
